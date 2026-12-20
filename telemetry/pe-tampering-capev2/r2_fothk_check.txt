@@ -1,0 +1,20 @@
+        └─< 0x140039010      e9cbfaffff     jmp 0x140038ae0
+            0x140039015      cc             int3
+            0x140039016      cc             int3
+            0x140039017      cc             int3
+            0x140039018      cc             int3
+            0x140038ae0      ff251a2a0000   jmp qword [0x14003b500]    ; [0x14003b500:8]=0x140038b00
+            0x140038ae6      cc             int3
+            0x140038ae7      cc             int3
+            0x140038ae8      cc             int3
+            0x140038ae9      cc             int3
+            0x140038aea      cc             int3
+            0x140038aeb      cc             int3
+            0x140038aec      cc             int3
+            0x140038aed      cc             int3
+            0x140038aee      cc             int3
+            0x140038aef      cc             int3
+            0x140038af0      cc             int3
+            0x140038af1      cc             int3
+            0x140038af2      cc             int3
+            0x140038af3      cc             int3

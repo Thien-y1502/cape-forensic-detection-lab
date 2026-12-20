@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Clean academic white canvas -->
+  <rect x="0" y="0" width="1120" height="470" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="1096" height="446" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="34" y="44" font-size="16" font-weight="700" fill="#0F172A">AsyncRAT via AutoIT: Verified Five-Stage Execution &amp; Memory-Unpacking Chain</text>
+  <text x="34" y="64" font-size="11.5" fill="#475569">Isolated CAPEv2 + KVM Windows 10 Telemetry (SHA-256: ae4144ff...3450a6 | 2,364,752 B | Cross-referenced with Point Wild, Sep 2026)</text>
+  <line x1="34" y1="76" x2="1086" y2="76" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Stage 1 -->
+  <rect x="34" y="96" width="194" height="176" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6"/>
+  <rect x="34" y="96" width="194" height="28" rx="6" fill="#1E3A5F"/>
+  <rect x="34" y="116" width="194" height="8" fill="#1E3A5F"/>
+  <text x="131" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STAGE 1 · BATCH -> PS1</text>
+  <text x="46" y="143" font-size="10.5" font-weight="700" fill="#0F172A">Obfuscated Dropper</text>
+  <text x="46" y="160" font-size="10" fill="#334155">• Caret (^) + mixed-case SET</text>
+  <text x="46" y="176" font-size="10" fill="#334155">• Copies to xiyerij6osu.ps1</text>
+  <text x="46" y="192" font-size="10" fill="#334155">• Strips 217,792 '?' &amp; 81,465 '*'</text>
+  <text x="46" y="208" font-size="10" fill="#334155">• FromBase64String + 3x XOR</text>
+  <text x="46" y="224" font-size="10" fill="#334155">• Hidden PowerShell (PID 5760)</text>
+  <rect x="46" y="240" width="170" height="22" rx="4" fill="#E2E8F0"/>
+  <text x="131" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">T1059.003 · T1059.001 · T1027</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="228" y1="184" x2="256" y2="184" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="258" y="96" width="194" height="176" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6"/>
+  <rect x="258" y="96" width="194" height="28" rx="6" fill="#1E3A5F"/>
+  <rect x="258" y="116" width="194" height="8" fill="#1E3A5F"/>
+  <text x="355" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STAGE 2 · STAGING &amp; PERSIST</text>
+  <text x="270" y="143" font-size="10.5" font-weight="700" fill="#0F172A">4 Dropped Artifacts</text>
+  <text x="270" y="160" font-size="10" fill="#334155">• %LOCALAPPDATA%\Temp\</text>
+  <text x="270" y="174" font-size="10" fill="#334155">  dykrvuc4x\ (3 files):</text>
+  <text x="270" y="190" font-size="9.5" fill="#334155">  - nloemfbihmhm (549,888 B)</text>
+  <text x="270" y="205" font-size="9.5" fill="#334155">  - ogftog...bnw.exe (980,064 B)</text>
+  <text x="270" y="220" font-size="9.5" fill="#334155">  - kojuyn.ini (14,606 B AutoIt)</text>
+  <rect x="270" y="240" width="170" height="22" rx="4" fill="#E2E8F0"/>
+  <text x="355" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">T1140 · T1547.001 · T1564.003</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="452" y1="184" x2="480" y2="184" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="482" y="96" width="194" height="176" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6"/>
+  <rect x="482" y="96" width="194" height="28" rx="6" fill="#1E3A5F"/>
+  <rect x="482" y="116" width="194" height="8" fill="#1E3A5F"/>
+  <text x="579" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STAGE 3 · AUTOIT LOADER</text>
+  <text x="494" y="143" font-size="10.5" font-weight="700" fill="#0F172A">Interpreter &amp; Injection</text>
+  <text x="494" y="160" font-size="10" fill="#334155">• PID 5168 (AutoIT_Compiled)</text>
+  <text x="494" y="176" font-size="10" fill="#334155">• Reads kojuyn.ini + 549 KB</text>
+  <text x="494" y="192" font-size="10" fill="#334155">  binary payload (nloemfbihmhm)</text>
+  <text x="494" y="208" font-size="10" fill="#334155">• Spawns SysWOW64\charmap.exe</text>
+  <text x="494" y="224" font-size="10" fill="#B91C1C" font-weight="700">• Injects 527,872 B PE32</text>
+  <rect x="494" y="240" width="170" height="22" rx="4" fill="#FEE2E2"/>
+  <text x="579" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">T1059.010 · T1055 (Injection)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="676" y1="184" x2="704" y2="184" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+
+  <!-- Stage 4 -->
+  <rect x="706" y="96" width="180" height="176" rx="6" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.6"/>
+  <rect x="706" y="96" width="180" height="28" rx="6" fill="#0F766E"/>
+  <rect x="706" y="116" width="180" height="8" fill="#0F766E"/>
+  <text x="796" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STAGE 4 · .NET LOADER</text>
+  <text x="718" y="143" font-size="10.5" font-weight="700" fill="#0F172A">Unpacked in CharMap</text>
+  <text x="718" y="160" font-size="10" fill="#334155">• Target PID 1752 (charmap.exe)</text>
+  <text x="718" y="176" font-size="10" fill="#334155">• Unpacked .NET EXE (435,712 B)</text>
+  <text x="718" y="192" font-size="10" fill="#334155">• SHA-256: ee92b4ae...5c11fe</text>
+  <text x="718" y="208" font-size="10" fill="#334155">• Virtual Addr: 0x0A320000</text>
+  <text x="718" y="224" font-size="10" fill="#334155">• Stages final RAT module</text>
+  <rect x="718" y="240" width="156" height="22" rx="4" fill="#CCFBF1"/>
+  <text x="796" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">CAPE Memory Unpack</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="886" y1="184" x2="914" y2="184" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+
+  <!-- Stage 5 -->
+  <rect x="916" y="96" width="170" height="176" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+  <rect x="916" y="96" width="170" height="28" rx="6" fill="#B91C1C"/>
+  <rect x="916" y="116" width="170" height="8" fill="#B91C1C"/>
+  <text x="1001" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STAGE 5 · ASYNCRAT</text>
+  <text x="928" y="143" font-size="10.5" font-weight="700" fill="#7F1D1D">Final .NET RAT DLL</text>
+  <text x="928" y="160" font-size="10" fill="#334155">• Veukuzmw.dll (149,504 B)</text>
+  <text x="928" y="176" font-size="10" fill="#334155">• SHA-256: 61056e4c...4923d</text>
+  <text x="928" y="192" font-size="10" fill="#334155">• Matches Point Wild IOC</text>
+  <text x="928" y="208" font-size="10" fill="#334155">• RegCreateKeyExW HKCU\</text>
+  <text x="928" y="222" font-size="9.2" fill="#334155">  Software\3D1DE...1A55</text>
+  <rect x="928" y="240" width="146" height="22" rx="4" fill="#FEE2E2"/>
+  <text x="1001" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">T1112 · AsyncRAT IOC</text>
+
+  <!-- Orthogonal Startup Persistence Side-Branch from Stage 2 -->
+  <polyline points="355,272 355,310 410,310" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <rect x="412" y="290" width="560" height="42" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+  <text x="424" y="308" font-size="10.2" font-weight="700" fill="#92400E">Startup Persistence Artifact (Written at 02:14:28.380)</text>
+  <text x="424" y="324" font-size="9.8" fill="#475569">%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\h73la8.bat (134 B) -> launches AutoIt + kojuyn.ini</text>
+
+  <!-- Evidence Boundary Footer Box -->
+  <rect x="34" y="352" width="516" height="88" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.2"/>
+  <text x="48" y="372" font-size="11" font-weight="700" fill="#166534">DIRECTLY VERIFIED IN ISOLATED SANDBOX (OBSERVED)</text>
+  <text x="48" y="390" font-size="10" fill="#1E293B">• Static Batch/PowerShell decoding logic, offsets &amp; SHA-256 identity</text>
+  <text x="48" y="406" font-size="10" fill="#1E293B">• Process lineage: explorer -> cmd -> powershell -> AutoIt -> charmap.exe</text>
+  <text x="48" y="422" font-size="10" fill="#1E293B">• 4 dropped files + injected 527 KB PE + unpacked AsyncRAT DLL (61056e4c...)</text>
+
+  <rect x="570" y="352" width="516" height="88" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="584" y="372" font-size="11" font-weight="700" fill="#334155">EXPLICIT EVIDENCE BOUNDARIES (NOT OBSERVED / NOT TESTED)</text>
+  <text x="584" y="390" font-size="10" fill="#334155">• Live C2 traffic &amp; exfiltration: 0 reachable hosts (isolated guest, no default GW)</text>
+  <text x="584" y="406" font-size="10" fill="#334155">• Post-reboot Startup trigger execution &amp; exact injection sub-technique (hollowing)</text>
+  <text x="584" y="422" font-size="10" fill="#334155">• Value data written under HKCU\Software\3D1DE01D... (key creation only verified)</text>
+</svg>

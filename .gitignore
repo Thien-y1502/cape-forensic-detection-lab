@@ -1,0 +1,32 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Hard malware-safety guard: never stage live binaries, droppers, or raw captures
+*.exe
+*.dll
+*.scr
+*.sys
+*.bin
+*.pcap
+*.pcapng
+*.dmp
+*.zip
+*.7z
+*.rar
+*.pdf
+*.docx
+*.ps1
+*.vbs
+*.hta
+*.lnk

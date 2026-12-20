@@ -1,0 +1,9 @@
+# Benign PowerShell Base64 encoding utility (near-miss fixture under 1 MiB, no <# :: header)
+param(
+    [string]$InputText = "hello-defensive-testing",
+    [string]$OutPath = "output.txt"
+)
+$encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($InputText))
+$decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
+[System.IO.File]::WriteAllText($OutPath, $decoded.Replace('*',''))
+Write-Output "Completed benign Base64 round-trip verification."

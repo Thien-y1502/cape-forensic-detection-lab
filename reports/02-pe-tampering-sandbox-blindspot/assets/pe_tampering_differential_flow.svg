@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="450" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="1096" height="426" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Title -->
+  <text x="34" y="44" font-size="16" font-weight="700" fill="#0F172A">Sandbox Blind-Spot Study: Dynamic-Only Score vs. Combined Static + Differential Forensics</text>
+  <text x="34" y="64" font-size="11.5" fill="#475569">Target: Tampered Windows 11 cmd.exe PE32+ (SHA-256: 7864a71b...eb1e0 | 340,480 B | CAPEv2 Docker KVM + INetSim)</text>
+  <line x1="34" y1="76" x2="1086" y2="76" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Input Box -->
+  <rect x="34" y="160" width="186" height="148" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.8"/>
+  <rect x="34" y="160" width="186" height="28" rx="6" fill="#1E3A5F"/>
+  <rect x="34" y="180" width="186" height="8" fill="#1E3A5F"/>
+  <text x="127" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">TARGET PE32+ BINARY</text>
+  <text x="46" y="208" font-size="10.2" font-weight="700" fill="#0F172A">nhom1.exe (340,480 B)</text>
+  <text x="46" y="226" font-size="9.8" fill="#334155">• x86-64 Windows console</text>
+  <text x="46" y="242" font-size="9.8" fill="#334155">• 8 sections | Ent: 5.9186</text>
+  <text x="46" y="258" font-size="9.8" fill="#334155">• Claims Microsoft Cmd.Exe</text>
+  <text x="46" y="274" font-size="9.8" fill="#334155">• ImpHash: b0f049c0...9ceb9</text>
+  <text x="46" y="294" font-size="9.5" fill="#64748B">SHA-256: 7864a71b...eb1e0</text>
+
+  <!-- Orthogonal Split Branches -->
+  <polyline points="220,204 252,204 252,158 286,158" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrWarn)"/>
+  <polyline points="220,264 252,264 252,326 286,326" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+
+  <!-- TOP LANE: Dynamic Sandbox Only (Blind Spot) -->
+  <rect x="288" y="96" width="536" height="126" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="304" y="117" font-size="11.5" font-weight="700" fill="#92400E">LANE A — DYNAMIC SANDBOX DIFFERENTIAL (2 CONTROLLED CAPEv2 RUNS)</text>
+
+  <!-- Run 1 Card -->
+  <rect x="304" y="128" width="244" height="82" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.1"/>
+  <text x="314" y="146" font-size="10.2" font-weight="700" fill="#0F172A">Run 1 (Task #4 · Isolated route=none)</text>
+  <text x="314" y="162" font-size="9.6" fill="#334155">• Duration: 188 s | PID 3332 | 217 APIs</text>
+  <text x="314" y="177" font-size="9.6" fill="#334155">• PCAP: 55 frames (5.6 KB) | 0 TCP | 0 C2</text>
+  <text x="314" y="192" font-size="9.6" fill="#334155">• Dropped: 0 | Write Keys: 0 | Malscore: 0.2</text>
+
+  <!-- Run 2 Card -->
+  <rect x="562" y="128" width="246" height="82" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.1"/>
+  <text x="572" y="146" font-size="10.2" font-weight="700" fill="#0F172A">Run 2 (Task #6 · Local INetSim DNS/HTTP)</text>
+  <text x="572" y="162" font-size="9.6" fill="#334155">• Duration: 153 s | PID 3252 | 218 APIs</text>
+  <text x="572" y="177" font-size="9.6" fill="#334155">• PCAP: 365 frames (73 KB) | 16 TCP flows</text>
+  <text x="572" y="192" font-size="9.6" fill="#0F766E" font-weight="700">• 12 HTTP GETs = Windows CryptoAPI noise</text>
+
+  <!-- Arrow Top Lane -> Blind Verdict -->
+  <line x1="824" y1="158" x2="858" y2="158" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrWarn)"/>
+  <rect x="860" y="96" width="226" height="126" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+  <text x="973" y="119" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400E">DYNAMIC-ONLY VERDICT</text>
+  <text x="973" y="145" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">Clean (malscore 0.2)</text>
+  <text x="874" y="169" font-size="9.8" fill="#475569">• 1 low-severity signature:</text>
+  <text x="874" y="184" font-size="9.4" fill="#475569">  SetUnhandledExceptionFilter</text>
+  <text x="874" y="199" font-size="9.4" fill="#0F766E" font-weight="700">  -> Disproved as MSVC CRT FP</text>
+  <text x="874" y="214" font-size="9.5" fill="#92400E" font-weight="700">• MISSES PE tampering completely</text>
+
+  <!-- BOTTOM LANE: Static PE Forensics + Disassembly -->
+  <rect x="288" y="246" width="536" height="172" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="304" y="267" font-size="11.5" font-weight="700" fill="#115E59">LANE B — STATIC PE FORENSICS, OVERLAY EXTRACTION &amp; RADARE2 DISASSEMBLY</text>
+
+  <!-- 4 Static Anomalies Grid -->
+  <rect x="304" y="278" width="244" height="60" rx="4" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+  <text x="314" y="295" font-size="10" font-weight="700" fill="#0F172A">1. Checksum &amp; Signature Broken</text>
+  <text x="314" y="311" font-size="9.5" fill="#334155">Reported 0x00055223 != Actual 0x0005F580</text>
+  <text x="314" y="325" font-size="9.5" fill="#B91C1C">Authenticode stripped (signed = false)</text>
+
+  <rect x="562" y="278" width="246" height="60" rx="4" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+  <text x="572" y="295" font-size="10" font-weight="700" fill="#0F172A">2. Anomalous PE Section Rename</text>
+  <text x="572" y="311" font-size="9.5" fill="#334155">Section #2 (.rdata) renamed to .lab12</text>
+  <text x="572" y="325" font-size="9.5" fill="#334155">RVA 0x3A000 | Raw 0xA000 | Ent 4.9213</text>
+
+  <rect x="304" y="348" width="244" height="58" rx="4" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+  <text x="314" y="365" font-size="10" font-weight="700" fill="#0F172A">3. Appended 512-Byte Overlay</text>
+  <text x="314" y="381" font-size="9.5" fill="#334155">Offset 0x53000..0x53200 (Ent 3.8338)</text>
+  <text x="314" y="395" font-size="9.5" fill="#334155">28x ASCII marker + 8-byte tail</text>
+
+  <rect x="562" y="348" width="246" height="58" rx="4" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+  <text x="572" y="365" font-size="10" font-weight="700" fill="#0F172A">4. Timestamp Anomaly &amp; Entry Check</text>
+  <text x="572" y="381" font-size="9.5" fill="#334155">Compile: 2024-04-01 00:00:00Z | PDB 2052</text>
+  <text x="572" y="395" font-size="9.5" fill="#334155">radare2 EP 0x140027B30 = standard CRT</text>
+
+  <!-- Arrow Bottom Lane -> Verified Verdict -->
+  <line x1="824" y1="332" x2="858" y2="332" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+  <rect x="860" y="246" width="226" height="172" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="973" y="269" text-anchor="middle" font-size="11.2" font-weight="700" fill="#115E59">COMBINED VERDICT</text>
+  <text x="973" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Tampered PE32+ Binary</text>
+  <text x="874" y="318" font-size="9.8" fill="#1E293B">• Structural tampering PROVEN</text>
+  <text x="874" y="334" font-size="9.8" fill="#1E293B">• Malicious C2 payload NOT</text>
+  <text x="874" y="348" font-size="9.8" fill="#1E293B">  observed in either run</text>
+  <text x="874" y="368" font-size="9.8" font-weight="700" fill="#115E59">• Automated Outputs:</text>
+  <text x="874" y="384" font-size="9.5" fill="#334155">  - YARA structural + checksum</text>
+  <text x="874" y="399" font-size="9.5" fill="#334155">  - cape_diff_analyzer.py JSON</text>
+</svg>

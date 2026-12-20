@@ -1,0 +1,10 @@
+{
+  "sensor": "capev2-lab-node-01",
+  "status": "healthy",
+  "os": "Windows 10 Enterprise LTSC 2021",
+  "expected_background_domains": [
+    "ctldl[.]windowsupdate[.]com",
+    "fs[.]microsoft[.]com",
+    "time[.]windows[.]com"
+  ]
+}

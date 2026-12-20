@@ -1,0 +1,50 @@
+name: Defense Pack & Forensics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-defense-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YARA and YAML verification dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install yara-python pyyaml
+
+      - name: Run fail-closed defense pack validator (strict YARA + YAML + OPSEC)
+        run: |
+          python3 -B tools/validate_defense_pack.py --require-yara --require-yaml
+
+      - name: Run differential CAPEv2 analyzer on archived Case Study 02 telemetry
+        run: |
+          python3 -B tools/cape_diff_analyzer.py \
+            telemetry/pe-tampering-capev2/task4_run1_report.json \
+            telemetry/pe-tampering-capev2/task6_run2_report.json \
+            --dns-log telemetry/pe-tampering-capev2/run2_inetsim_dns.log \
+            --format markdown
+          python3 -B tools/cape_diff_analyzer.py \
+            telemetry/pe-tampering-capev2/task4_run1_report.json \
+            telemetry/pe-tampering-capev2/task6_run2_report.json \
+            --dns-log telemetry/pe-tampering-capev2/run2_inetsim_dns.log \
+            --format json > /tmp/cape_diff_out.json
+          python3 -c "import json; d=json.load(open('/tmp/cape_diff_out.json')); assert d['differential']['sandbox_blind_spot_detected'] is True"
+
+      - name: Run regression and YARA benign false-positive test suite
+        run: |
+          python3 -B -m unittest discover -s tests -v

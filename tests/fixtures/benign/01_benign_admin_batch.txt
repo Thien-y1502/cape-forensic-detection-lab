@@ -1,0 +1,8 @@
+@echo off
+REM Benign administrative backup helper (stored as plain .txt test fixture)
+setlocal enabledelayedexpansion
+set BACKUP_DIR=%USERPROFILE%\Documents\Backups
+echo Starting routine configuration archive...
+dir /b "%BACKUP_DIR%" > nul 2>&1
+echo Archive check completed cleanly.
+endlocal

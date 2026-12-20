@@ -1,0 +1,42 @@
+title: Batch Script Spawning Hidden PowerShell From Temp Directory
+id: 7f2c9a14-6b3e-4e8d-9d42-1c84a7b50f11
+status: test
+description: Detects cmd.exe spawning powershell.exe in hidden window mode (-W H or -WindowStyle Hidden) to execute a staged .ps1 script inside a temporary directory, as observed in Stage 1 of the AsyncRAT via AutoIt delivery chain.
+references:
+    - https://github.com/Thien-y1502/cape-forensic-detection-lab/blob/main/reports/01-asyncrat-autoit-multistage/REPORT.md
+author: Bui Phi Hung (BuiPhiHung_AlbusPotter)
+date: 2026-12-20
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.t1059.001
+    - attack.defense_evasion
+    - attack.t1564.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\cmd.exe'
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_hidden:
+        CommandLine|contains:
+            - ' -W H '
+            - ' -w h '
+            - ' -WindowStyle Hidden'
+            - ' -windowstyle hidden'
+            - ' -win hidden'
+    selection_temp_script:
+        CommandLine|contains:
+            - '\AppData\Local\Temp\'
+            - '%TEMP%\'
+        CommandLine|endswith:
+            - '.ps1'
+            - '.ps1"'
+    condition: selection_parent and selection_image and selection_hidden and selection_temp_script
+falsepositives:
+    - Enterprise software deployment wrappers that drop temporary PowerShell installers from batch scripts
+level: high

@@ -1,0 +1,71 @@
+File size: 340480 (0x53200)
+PE offset: 0xf8, Sections: 8, EP RVA: 0x27b30, ImageBase: 0x140000000
+Overall Entropy: 5.9186
+
+Name       VirtAddr   VirtSize   RawAddr    RawSize    Entropy  Chars
+.text      0x00001000 0x00037e06 0x00001000 0x00038000   6.3031 0x60000020
+fothk      0x00039000 0x00001000 0x00039000 0x00001000   0.0159 0x60000020
+.lab12     0x0003a000 0x00009ba0 0x0003a000 0x0000a000   4.9213 0x40000040
+.data      0x00044000 0x0001c1c0 0x00044000 0x00001000   0.5540 0xc0000040
+.pdata     0x00061000 0x00002334 0x00045000 0x00003000   4.3837 0x40000040
+.didat     0x00064000 0x000000c0 0x00048000 0x00001000   0.2417 0xc0000040
+.rsrc      0x00065000 0x000084f8 0x00049000 0x00009000   4.1217 0x40000040
+.reloc     0x0006e000 0x00000240 0x00052000 0x00001000   1.1045 0x42000040
+
+=== OVERLAY (offset 0x53000, size 512 bytes, entropy 3.8338) ===
+0x00053000: 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31  |PTIT_COMBINED_V1|
+0x00053010: 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f  |2.PTIT_COMBINED_|
+0x00053020: 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45  |V12.PTIT_COMBINE|
+0x00053030: 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49  |D_V12.PTIT_COMBI|
+0x00053040: 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d  |NED_V12.PTIT_COM|
+0x00053050: 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43  |BINED_V12.PTIT_C|
+0x00053060: 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54  |OMBINED_V12.PTIT|
+0x00053070: 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54  |_COMBINED_V12.PT|
+0x00053080: 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a  |IT_COMBINED_V12.|
+0x00053090: 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31  |PTIT_COMBINED_V1|
+0x000530a0: 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f  |2.PTIT_COMBINED_|
+0x000530b0: 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45  |V12.PTIT_COMBINE|
+0x000530c0: 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49  |D_V12.PTIT_COMBI|
+0x000530d0: 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d  |NED_V12.PTIT_COM|
+0x000530e0: 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43  |BINED_V12.PTIT_C|
+0x000530f0: 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54  |OMBINED_V12.PTIT|
+0x00053100: 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54  |_COMBINED_V12.PT|
+0x00053110: 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a  |IT_COMBINED_V12.|
+0x00053120: 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31  |PTIT_COMBINED_V1|
+0x00053130: 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f  |2.PTIT_COMBINED_|
+0x00053140: 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45  |V12.PTIT_COMBINE|
+0x00053150: 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49  |D_V12.PTIT_COMBI|
+0x00053160: 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d  |NED_V12.PTIT_COM|
+0x00053170: 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43  |BINED_V12.PTIT_C|
+0x00053180: 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54 49 54  |OMBINED_V12.PTIT|
+0x00053190: 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a 50 54  |_COMBINED_V12.PT|
+0x000531a0: 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31 32 0a  |IT_COMBINED_V12.|
+0x000531b0: 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f 56 31  |PTIT_COMBINED_V1|
+0x000531c0: 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45 44 5f  |2.PTIT_COMBINED_|
+0x000531d0: 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49 4e 45  |V12.PTIT_COMBINE|
+0x000531e0: 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d 42 49  |D_V12.PTIT_COMBI|
+0x000531f0: 4e 45 44 5f 56 31 32 0a 50 54 49 54 5f 43 4f 4d  |NED_V12.PTIT_COM|
+
+=== fothk section (0x39000, non-zero check) ===
+Non-zero bytes in fothk: 4096
+First 128 bytes of fothk: cccccccccccccccccccccccccccccccce9cbfaffffcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+
+=== Suspicious ASCII/UTF-16 strings (URLs, IPs, paths, commands, lab hints) ===
+          <dpiAware  xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+      <windowsSettings xmlns:ws2="http://schemas.microsoft.com/SMI/2016/WindowsSettings">
+      version="5.1.0.0"
+  CMD.EXE
+  Cmd.Exe
+  CreateMutexExW
+  CreateThreadpoolTimer
+  ReleaseMutex
+  ShellExecuteExW
+  ShellExecuteWorker
+  VirtualAlloc
+  \CMD.EXE
+  \Shell\Open\Command
+  `.lab12
+  cmd.exe
+  ext-ms-win-appmodel-shellexecute-l1-1-0
+  ext-ms-win-appmodel-shellexecute-l1-1-0.dll
+  onecore\base\cmd\StartShellExecServiceProvider.h

@@ -1,0 +1,31 @@
+title: PowerShell Creating Batch Persistence File in Windows Startup Folder
+id: 3a9d5c28-14f1-4c7b-a21e-8f4d90c32e64
+status: test
+description: Detects powershell.exe writing a .bat or .cmd file into a user or system Windows Startup folder, matching Stage 2 persistence (h73la8.bat) in the AsyncRAT via AutoIt campaign.
+references:
+    - https://github.com/Thien-y1502/cape-forensic-detection-lab/blob/main/reports/01-asyncrat-autoit-multistage/REPORT.md
+author: Bui Phi Hung (BuiPhiHung_AlbusPotter)
+date: 2026-12-20
+tags:
+    - attack.persistence
+    - attack.t1547.001
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_target:
+        TargetFilename|contains: '\Microsoft\Windows\Start Menu\Programs\Startup\'
+        TargetFilename|endswith:
+            - '.bat'
+            - '.cmd'
+            - '.vbs'
+    condition: selection_image and selection_target
+falsepositives:
+    - Rare administrative logon provisioning scripts writing batch helpers directly to Startup
+level: high

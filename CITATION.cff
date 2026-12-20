@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "CAPE Forensic Detection Lab: Reproducible Malware Forensics, Sandbox Blind-Spot Differential Analysis, and Open Cyber-Defense Packs"
+message: "If you use these forensic reports, detection packs, or differential telemetry tools in defensive research or operations, please cite this repository."
+type: software
+authors:
+  - family-names: "Bui"
+    given-names: "Phi Hung"
+    alias: "BuiPhiHung_AlbusPotter"
+    email: "phihungktsx@gmail.com"
+    orcid: "https://orcid.org/0009-0002-0292-1017"
+repository-code: "https://github.com/Thien-y1502/cape-forensic-detection-lab"
+url: "https://github.com/Thien-y1502/cape-forensic-detection-lab"
+license: MIT
+keywords:
+  - malware-analysis
+  - digital-forensics
+  - capev2
+  - detection-engineering
+  - yara
+  - sigma
+  - stix2
+  - mitre-attack
+  - asyncrat
+  - pe-forensics
+version: "1.0.0"
+date-released: "2026-12-20"

@@ -1,0 +1,29 @@
+title: Temp-Staged Executable or AutoIt Interpreter Spawning SysWOW64 Charmap
+id: c84e1b72-920a-4a53-b6f4-51a9e7d08c39
+status: test
+description: Detects a binary executing from a user Temp directory spawning SysWOW64 charmap.exe, a strong behavioral indicator of Stage 3 AutoIt-to-charmap process injection observed in AsyncRAT delivery chains.
+references:
+    - https://github.com/Thien-y1502/cape-forensic-detection-lab/blob/main/reports/01-asyncrat-autoit-multistage/REPORT.md
+author: Bui Phi Hung (BuiPhiHung_AlbusPotter)
+date: 2026-12-20
+tags:
+    - attack.execution
+    - attack.t1059.010
+    - attack.defense_evasion
+    - attack.privilege_escalation
+    - attack.t1055
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent_temp:
+        ParentImage|contains: '\AppData\Local\Temp\'
+        ParentImage|endswith: '.exe'
+    selection_child_charmap:
+        Image|endswith:
+            - '\Windows\SysWOW64\charmap.exe'
+            - '\Windows\System32\charmap.exe'
+    condition: selection_parent_temp and selection_child_charmap
+falsepositives:
+    - Virtually none; legitimate users launch charmap.exe from Explorer or Start Menu rather than from randomized Temp executables
+level: critical

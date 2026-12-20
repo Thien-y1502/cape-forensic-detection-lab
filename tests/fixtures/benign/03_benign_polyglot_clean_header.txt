@@ -1,0 +1,6 @@
+<# ::
+@echo off
+REM Benign polyglot template without caret obfuscation and under 1 MiB
+echo Benign utility runner
+#>
+Write-Host "Hello from a clean PowerShell utility."

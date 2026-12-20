@@ -1,0 +1,142 @@
+{
+  "name": "CAPE Forensic Detection Lab — AsyncRAT AutoIt & PE Tampering Coverage",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.9.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "MITRE ATT&CK mapping of 11 verified techniques from Case Study 01 (AsyncRAT via AutoIt five-stage loader) and 2 static structural techniques from Case Study 02 (PE tampering & sandbox blind-spot study).",
+  "filters": {
+    "platforms": ["Windows"]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "color": "#dc2626",
+      "comment": "Case 01: Obfuscated Batch dropper executes under cmd.exe (PIDs 5864, 5360) and copies itself to %TEMP%\\xiyerij6osu.ps1.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "color": "#dc2626",
+      "comment": "Case 01: Hidden PowerShell (PID 5760) decodes Base64 + 3x XOR payloads and writes 4 staged files.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.010",
+      "tactic": "execution",
+      "color": "#dc2626",
+      "comment": "Case 01: Renamed AutoIt interpreter ogftogcyiblzjccmcbnw.exe (PID 5168) executes kojuyn.ini.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.009",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: Encoded AutoIt interpreter, script, and encrypted payload embedded inside the 2.26 MiB dropper.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.010",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: Caret (^) insertion, mixed-case SET, REM padding, and 217,792 '?' + 81,465 '*' junk bytes.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.013",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: Base64 + three repeating-key XOR decryption loops staging nloemfbihmhm.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: Multi-stage PowerShell and AutoIt runtime decoding/unpacking.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1564.003",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: PowerShell launched with -W H and Start-Process -WindowStyle Hidden.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "color": "#dc2626",
+      "comment": "Case 01: Writes 134-byte h73la8.bat to %APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1055",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: AutoIt process (PID 5168) spawns SysWOW64\\charmap.exe (PID 1752) and injects 527,872 B PE32 yielding AsyncRAT DLL.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1112",
+      "tactic": "defense-evasion",
+      "color": "#dc2626",
+      "comment": "Case 01: Injected charmap.exe creates HKCU\\Software\\3D1DE01D2A3FA0317C9D3FD2B1921A55 via RegCreateKeyExW.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "defense-evasion",
+      "color": "#0f766e",
+      "comment": "Case 02: Unsigned PE32+ retains Microsoft Corporation Cmd.Exe VersionInfo while carrying broken checksum (0x00055223 != 0x0005F580), .lab12 section, and 512 B overlay.",
+      "enabled": true,
+      "score": 60
+    },
+    {
+      "techniqueID": "T1070.006",
+      "tactic": "defense-evasion",
+      "color": "#0f766e",
+      "comment": "Case 02: PE compile timestamp (2024-04-01 00:00:00Z) conflicts with PDB build timestamp (2052-06-22).",
+      "enabled": true,
+      "score": 60
+    }
+  ],
+  "legendItems": [
+    {
+      "label": "Case Study 01 — AsyncRAT via AutoIt (Verified Malicious Chain)",
+      "color": "#dc2626"
+    },
+    {
+      "label": "Case Study 02 — PE Tampering Static Anomalies (Sandbox Blind Spot)",
+      "color": "#0f766e"
+    }
+  ],
+  "gradient": {
+    "colors": ["#ffffff", "#0f766e", "#dc2626"],
+    "minValue": 0,
+    "maxValue": 100
+  }
+}

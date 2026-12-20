@@ -1,0 +1,36 @@
+        ╎   ;-- entry0:
+        ╎   0x140027b30      4883ec28       sub rsp, 0x28
+        ╎   0x140027b34      e8df050000     call 0x140028118
+        ╎   0x140027b39      4883c428       add rsp, 0x28
+        └─< 0x140027b3d      e95efeffff     jmp 0x1400279a0
+            0x140027b42      cc             int3
+            0x140027b43      cc             int3
+            0x140027b44      cc             int3
+            0x140027b45      cc             int3
+            0x140027b46      cc             int3
+            0x140027b47      cc             int3
+            0x140027b48      cc             int3
+            0x140027b49      cc             int3
+            0x140027b4a      cc             int3
+            0x140027b4b      cc             int3
+            0x140027b4c      cc             int3
+            0x140027b4d      cc             int3
+            0x140027b4e      cc             int3
+            0x140027b4f      cc             int3
+            0x140027b50      cc             int3
+            0x140027b51      cc             int3
+            0x140027b52      cc             int3
+            0x140027b53      cc             int3
+            0x140027b54      cc             int3
+            0x140027b55      cc             int3
+            0x140027b56      66660f1f84..   nop word [rax + rax]
+            0x140027b60      483b0d99c6..   cmp rcx, qword [0x140044200] ; [0x140044200:8]=0x2b992ddfa232
+        ┌─< 0x140027b67      7510           jne 0x140027b79
+        │   0x140027b69      48c1c110       rol rcx, 0x10
+        │   0x140027b6d      66f7c1ffff     test cx, 0xffff
+       ┌──< 0x140027b72      7501           jne 0x140027b75
+       ││   0x140027b74      c3             ret
+       └──> 0x140027b75      48c1c910       ror rcx, 0x10
+       ┌└─> 0x140027b79      e9c2020000     jmp 0x140027e40
+       │    0x140027b7e      cc             int3
+       │    0x140027b7f      cc             int3
