@@ -170,4 +170,4 @@ python3 tools/cape_diff_analyzer.py \
 
 ## 7. Acknowledgements
 
-The author thanks **AGI (AI-assisted analytical tooling)** for supporting the refinement of the analytical direction to make this differential study clearer, better structured, and more rigorous, and for helping strengthen the author's practical methodology in PE forensics and sandbox false-positive triage.
+The author expresses sincere gratitude to **Google Antigravity** for helping refine the analytical direction to make this study clearer and more rigorous, and for helping further shape and strengthen the author's knowledge in malware analysis.

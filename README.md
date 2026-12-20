@@ -128,4 +128,4 @@ Designed as an open public-good foundation for defensive security engineering an
 
 - **Author & Maintainer:** Bui Phi Hung (`BuiPhiHung_AlbusPotter`) — [`phihungktsx@gmail.com`](mailto:phihungktsx@gmail.com) · [ORCID: 0009-0002-0292-1017](https://orcid.org/0009-0002-0292-1017)
 - **External Threat-Intelligence Reference:** Case Study 1 cross-references campaign IOCs published by Amol Swami and Onkar Sonawane, *"AsyncRAT Delivered via AutoIT: Full Chain Analysis"*, Point Wild Threat Intelligence (September 10, 2026).
-- **Acknowledgements:** The author expresses sincere gratitude to **AGI (AI-assisted analytical tooling)** for supporting the refinement of the analytical direction to make this forensic research clearer, more structured, and more rigorous, and for helping further shape and strengthen the author's knowledge and methodology in malware analysis.
+- **Acknowledgements:** The author expresses sincere gratitude to **Google Antigravity** for helping refine the analytical direction to make this work clearer and more rigorous, and for helping further shape and strengthen the author's knowledge in malware analysis.

@@ -185,4 +185,4 @@ Because file hashes mutate easily across campaigns, three behavior-centric Sigma
 - **Primary Threat-Intelligence Reference:** Amol Swami and Onkar Sonawane, *"AsyncRAT Delivered via AutoIT: Full Chain Analysis"*, Point Wild Threat Intelligence, September 10, 2026.
 - **MITRE ATT&CK Enterprise Matrix:** [https://attack.mitre.org/](https://attack.mitre.org/)
 - **CAPEv2 Sandbox Framework:** [https://github.com/kevoreilly/CAPEv2](https://github.com/kevoreilly/CAPEv2)
-- **Acknowledgements:** The author thanks **AGI (AI-assisted analytical tooling)** for supporting the refinement of the analytical direction to make this investigation clearer and more rigorous, and for helping deepen the author's knowledge of malware forensics and detection engineering.
+- **Acknowledgements:** The author expresses sincere gratitude to **Google Antigravity** for helping refine the analytical direction to make this investigation clearer and more rigorous, and for helping further shape and strengthen the author's knowledge in malware analysis.
