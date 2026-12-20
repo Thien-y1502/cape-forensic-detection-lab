@@ -124,6 +124,18 @@ Designed as an open public-good foundation for defensive security engineering an
 
 ---
 
+## Companion Agentic Security Skills (Agensi.io)
+
+This repository and all detection packs, reports, telemetry, and Python scripts remain **100% free and open-source** (`MIT` / `CC BY 4.0`). For practitioners using Claude Code, Codex CLI, or Cursor who want packaged, turn-key defensive agent workflows based on this methodology, the companion Agensi skill suite is live:
+
+| Agensi Listing | Tier | Link |
+|---|---|---|
+| **DFIR Evidence-First Triage Core** | Free (`$0`) | <https://www.agensi.io/skills/dfir-evidence-first-triage-core> |
+| **CAPEv2 Sandbox Blind-Spot & Detection Engineering Pro** | Pro (`$29`) | <https://www.agensi.io/skills/capev2-sandbox-blind-spot-detection-engineering-pro> |
+| **Authorized Security Audit & 8-Gate Triage OS** | Pro (`$39`) | <https://www.agensi.io/skills/authorized-security-audit-8-gate-triage-os> |
+
+---
+
 ## Author & Acknowledgements
 
 - **Author & Maintainer:** Bui Phi Hung (`BuiPhiHung_AlbusPotter`) — [`phihungktsx@gmail.com`](mailto:phihungktsx@gmail.com) · [ORCID: 0009-0002-0292-1017](https://orcid.org/0009-0002-0292-1017)
